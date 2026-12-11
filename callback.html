@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Reels Manager — conectando</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<h1>Conectando ao Reels Manager…</h1>
+<p id="msg">Levando a autorização do TikTok para o app no seu computador.</p>
+<script>
+// Repassa a resposta do TikTok (code/state/erro) SOMENTE para o app local. Nada é guardado nem enviado a outro lugar.
+(function () {
+  var q = new URLSearchParams(location.search), out = new URLSearchParams();
+  ["code", "state", "scopes", "error", "error_description"].forEach(function (k) { if (q.has(k)) out.set(k, q.get(k)); });
+  if (!out.toString()) { document.getElementById("msg").textContent = "Nenhuma autorização recebida. Volte ao Reels Manager e tente conectar de novo."; return; }
+  history.replaceState(null, "", location.pathname);
+  location.replace("http://localhost:8000/tiktok/callback?" + out.toString());
+})();
+</script>
+<p class="muted">Se nada acontecer, confira se o Reels Manager está aberto no seu computador.</p>
+</body></html>
